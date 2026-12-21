@@ -34,7 +34,7 @@ td,th{text-align:right;border-top:1px solid #e7ebf1;padding:11px 9px}td:first-ch
 th{font-size:12px;color:#64738a;font-weight:500;border:0}
 tr.selected{background:#f0f3ff}td button{font-weight:500;text-align:left;background:none;border:none;padding:0}
 td button:hover{text-decoration:underline}td:last-child{font-size:12px;color:#486080}
-#detail{font-size:13px;min-height:20px}#remoteNote{color:#9e4b19}
+#detail{font-size:13px;min-height:20px}#remoteNote[data-active]{color:#9e4b19}
 .jump{display:none}@media(max-width:850px){.layout{grid-template-columns:1fr}form{order:2}.jump{display:block}h1{font-size:26px}nav span{display:none}section,form{padding:16px}main{margin:20px auto}.flex{flex-wrap:wrap}#models{display:grid;grid-template-columns:1fr 1fr}#chart{min-height:160px}}
 </style></head>
 <body>
@@ -67,7 +67,7 @@ td button:hover{text-decoration:underline}td:last-child{font-size:12px;color:#48
 <label><input type="checkbox" name="model" value="mini">Chronos 3 Mini</label>
 <label><input type="checkbox" name="model" value="hf">Своя модель HF</label>
 <label><input type="checkbox" name="model" value="remote" id="remote" disabled>Удаленный API</label>
-<small id="remoteNote">API не настроен</small>
+<small id="remoteNote">Внешний API отключен (опционально)</small>
 </fieldset>
 <button id="run">Запустить сравнение</button><div id="status" role="status">Для Chronos нужны локальные веса.</div>
 </form>
@@ -101,6 +101,10 @@ function update(){
  for(const box of $('features').querySelectorAll('input'))box.disabled=!useFeatures
  $('remote').disabled=cpi||!$('remote').dataset.ready
  if(cpi)$('remote').checked=false
+ const note=$('remoteNote')
+ note.toggleAttribute('data-active',!$('remote').disabled)
+ note.textContent=cpi?'ИПЦ России обрабатывается только локально.':
+  $('remote').disabled?'Внешний API отключен (опционально)':'При выборе история ряда будет отправлена на внешний сервер.'
 }
 $('form').oninput=update;update()
 function draw(){
@@ -180,6 +184,6 @@ fetch('/version').then(r=>r.json()).then(v=>{
  }
  if(v.remote)$('remote').dataset.ready='1'
  update()
- if(v.remote){$('remoteNote').textContent='При выборе данные отправятся на сервер.'}})
+})
 fetch('/demo').then(r=>r.json()).then(d=>{if(!data)show(d,true,true)})
 </script></body></html>
