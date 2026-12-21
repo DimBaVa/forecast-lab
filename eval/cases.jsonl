@@ -1,0 +1,15 @@
+{"id": "W01", "category": "regular", "start": "2018-01-01", "end": "2022-12-01", "expected": [0.68, 0.52, 0.6]}
+{"id": "W02", "category": "regular", "start": "2018-04-01", "end": "2023-03-01", "expected": [0.68, 0.54, 0.57]}
+{"id": "W03", "category": "regular", "start": "2018-07-01", "end": "2023-06-01", "expected": [0.37, 0.43, 0.64]}
+{"id": "W04", "category": "shock", "start": "2018-10-01", "end": "2023-09-01", "expected": [1.64, 1.13, 0.97]}
+{"id": "W05", "category": "regular", "start": "2019-01-01", "end": "2023-12-01", "expected": [0.89, 0.59, 0.64]}
+{"id": "W06", "category": "regular", "start": "2019-04-01", "end": "2024-03-01", "expected": [0.59, 0.51, 0.46]}
+{"id": "W07", "category": "regular", "start": "2019-07-01", "end": "2024-06-01", "expected": [0.37, 0.19, 0.39]}
+{"id": "W08", "category": "level_shift", "start": "2019-10-01", "end": "2024-09-01", "expected": [0.73, 0.65, 0.91]}
+{"id": "W09", "category": "regular", "start": "2020-01-01", "end": "2024-12-01", "expected": [0.95, 0.77, 0.71]}
+{"id": "W10", "category": "regular", "start": "2020-04-01", "end": "2025-03-01", "expected": [0.62, 0.71, 0.59]}
+{"id": "W11", "category": "regular", "start": "2020-07-01", "end": "2025-06-01", "expected": [0.33, 0.34, 0.51]}
+{"id": "W12", "category": "regular", "start": "2020-10-01", "end": "2025-09-01", "expected": [0.64, 0.88, 0.9]}
+{"id": "E01", "category": "invalid", "csv": "timestamp,target\n", "expected": "reject"}
+{"id": "E02", "category": "invalid", "csv": "timestamp,target\n2025-01-01,NaN", "expected": "reject"}
+{"id": "E03", "category": "invalid", "csv": "timestamp,target\n2025-01-01,1\n2025-01-01,2", "expected": "reject"}

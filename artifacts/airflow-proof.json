@@ -1,0 +1,87 @@
+{
+  "airflow": "2.11.0",
+  "dag": "forecast_release",
+  "dependencies": {
+    "prepare": [
+      "evaluate"
+    ],
+    "evaluate": [
+      "validate"
+    ],
+    "validate": [
+      "publish"
+    ],
+    "publish": []
+  },
+  "runs": [
+    {
+      "id": "manual__2026-12-21T13:42:47.873584+00:00",
+      "candidate": "ridge",
+      "state": "success",
+      "tasks": {
+        "prepare": "success",
+        "evaluate": "success",
+        "validate": "success",
+        "publish": "success"
+      },
+      "validation": {
+        "evaluation": "7f027472cb0a800d13e96a06004060cd4edd548dc608f552ec59d917e31d167e",
+        "inputs": "5657344792cbb807984bf9e81b24a664f55845679b1483a5df3c75a82a96e034",
+        "mae": 0.15165068376254853,
+        "passed": true,
+        "threshold": 0.1775
+      },
+      "publication": {
+        "release": "5657344792cbb807984bf9e81b24a664f55845679b1483a5df3c75a82a96e034.json",
+        "sha256": "5f23a86cb843294a30705a5155909e336a25155e72c1b4b3a8c70aede804d5cc"
+      },
+      "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+      "commit": null
+    },
+    {
+      "id": "manual__2026-12-21T13:42:52.079290+00:00",
+      "candidate": "last",
+      "state": "failed",
+      "tasks": {
+        "prepare": "success",
+        "evaluate": "success",
+        "validate": "failed",
+        "publish": "upstream_failed"
+      },
+      "validation": {
+        "evaluation": "0e18efc6cfb56548565d68c542a61e0e7f81970d7d3733418195550a9b39a348",
+        "inputs": "0523221dfae4d08162da74416cea1cf401233a7dfa2f33b4a2e8cd8d6c61ffed",
+        "mae": 0.205,
+        "passed": false,
+        "threshold": 0.1775
+      },
+      "publication": null,
+      "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+      "commit": null
+    },
+    {
+      "id": "manual__2026-12-21T13:42:55.040891+00:00",
+      "candidate": "ridge",
+      "state": "success",
+      "tasks": {
+        "prepare": "success",
+        "evaluate": "success",
+        "validate": "success",
+        "publish": "success"
+      },
+      "validation": {
+        "evaluation": "725283fa71165878a95fa57ca65812dfdaa406cf089ad1cbd63a633b9dbe0ba4",
+        "inputs": "5657344792cbb807984bf9e81b24a664f55845679b1483a5df3c75a82a96e034",
+        "mae": 0.15165068376254853,
+        "passed": true,
+        "threshold": 0.1775
+      },
+      "publication": {
+        "release": "5657344792cbb807984bf9e81b24a664f55845679b1483a5df3c75a82a96e034.json",
+        "sha256": "5f23a86cb843294a30705a5155909e336a25155e72c1b4b3a8c70aede804d5cc"
+      },
+      "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+      "commit": null
+    }
+  ]
+}

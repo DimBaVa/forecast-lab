@@ -1,0 +1,9 @@
+**
+!requirements.txt
+!forecast_lab/*.py
+!forecast_lab/index.html
+!eval/demo.csv
+!eval/cases.jsonl
+!artifacts/inflation-v2.json
+!artifacts/registered-ridge.json
+!data/cpi_panel.csv

@@ -1,0 +1,22 @@
+{
+  "experiment": "CPI-RU-history-v1",
+  "commit": null,
+  "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+  "runs": {
+    "seasonal": {
+      "id": "55275e42ebc44ff0ae1e4c522b2b3c07",
+      "mae": 0.326111111111111,
+      "gate": null
+    },
+    "chronos2": {
+      "id": "1d96effcc0c24e7799d7c10e2d39a90b",
+      "mae": 0.30613414648506265,
+      "gate": null
+    },
+    "chronos3": {
+      "id": "f12ab6c65e884a5ea1e313b82d2aac44",
+      "mae": 0.3094479131698604,
+      "gate": null
+    }
+  }
+}

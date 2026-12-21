@@ -1,0 +1,71 @@
+{
+  "forecast": [
+    0.9163134229237905,
+    0.7569740567619083,
+    0.777634690600026
+  ],
+  "mae": 0.15165068376254853,
+  "manifest": {
+    "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+    "candidate": "ridge",
+    "commit": null,
+    "environment": {
+      "device": "cpu",
+      "packages": {
+        "numpy": "2.2.6",
+        "scikit-learn": "1.7.2",
+        "scipy": "1.16.3"
+      },
+      "python": "3.12.11"
+    },
+    "files": {
+      "eval/cases.jsonl": "59afa40b0dbdf2f0fa36cb42cdc4d001c20ec3579794343ab39c4f6d0b767d39",
+      "eval/demo.csv": "fa56dc6ba4306086c9986353dc57f7c3b990d2a47c0a45b0850b5cd65a4651ef",
+      "forecast_lab/__init__.py": "66a78b3bc4c0eb5f518360153e131702f050c5d8a64c4d29ac5de552af2e2f51",
+      "forecast_lab/__main__.py": "3f9bdf319d57e09be85ac823069e6df8854762cc805a24adede8f46c87ca3b36",
+      "forecast_lab/api.py": "d4f3383060c05fc6216496199f36fdb6e860dc587d3f6f9481d1e3dc49a20dff",
+      "forecast_lab/benchmark.py": "b42e7eba66b23cbefa92d5f77383a19a3886271b596f361472e867277a4241d8",
+      "forecast_lab/cpi.py": "a9a425077fb1a2e93e658649e57bd88bf174320e1799cb7c779fd56eece7d258",
+      "forecast_lab/models.py": "b3ca42945ae9b2768e473638c33b4a2b24fae85cedcacbf8f611f0d871d5a580",
+      "forecast_lab/pipeline.py": "e10dda52bee6b02f7f079dd79ae18fa09370de8245e665dd8121158eae5a6ca5",
+      "forecast_lab/provenance.py": "539bbab3bc7e13ff90cb82c5a8e64ee6feff526f18a03f715ea58921892999f0",
+      "forecast_lab/release.py": "aa8b32c93c9b1049705d09479b99f7770acd135d87f659f573fcd468b244546f",
+      "forecast_lab/remote.py": "9f848bed1d4dc4b4c4a9be019f5b82bb4202293abe6a494b4436635c2b0b3aa5",
+      "forecast_lab/track.py": "129d63c482a590905811fd39219e9451a56aada3f35ddbd95a2225abdb0e8f7a",
+      "requirements.txt": "26ea261662c42fea8b871e6bcd0729535bd55beb42cb2d88d802cba8a9ad12ee"
+    },
+    "packages": {
+      "numpy": "2.2.6",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.16.3"
+    },
+    "protocol": "v2",
+    "python": "3.12.11",
+    "settings": {
+      "context": 60,
+      "horizon": 3,
+      "period": 12,
+      "windows": 12
+    }
+  },
+  "threshold": 0.1775,
+  "version": "ridge-trend-season-v1-alpha1",
+  "weights": {
+    "coefficients": [
+      0.003963803028706617,
+      0.20191743054823869,
+      0.03861426135764983,
+      0.055311092167060975,
+      0.02200792297647214,
+      -0.0129619128807834,
+      -0.09459841540470561,
+      -0.2262349179286277,
+      -0.3062047537858832,
+      -0.15617458964313874,
+      0.16385557449960572,
+      0.13555240530901674,
+      0.17891590278509464
+    ],
+    "intercept": 0.4765678106531548
+  }
+}

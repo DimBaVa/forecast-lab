@@ -1,0 +1,33 @@
+name: Forecast Lab
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HF_HUB_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: requirements/test.txt
+      - run: python -m pip install -r requirements/test.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m forecast_lab --models ridge --gate ridge
+      - run: python -m forecast_lab.pipeline --candidate ridge
+      - run: python scripts/monitor.py artifacts/inflation-v2.json
+      - run: docker build -t forecast-lab:0.3.1 .
+      - run: python scripts/docker_smoke.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forecast-proof-${{ github.sha }}
+          path: |
+            local/docker-smoke.json
+            local/pipeline/runs/*/validation.json
+            local/pipeline/runs/*/published.json
+          if-no-files-found: error

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecast Lab · Сравнение моделей</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#19273c;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header,.flex,.brand,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:68px;border-bottom:1px solid #dfe4eb;background:white;padding:0 max(calc((100vw - 1300px)/2),4%)}
+.brand{font-size:20px;letter-spacing:-.7px;font-weight:700}
+nav{gap:20px;font-size:13px;color:#516079}a{color:#3149b3;text-decoration:none}
+main{width:92%;max-width:1300px;margin:32px auto}
+h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1px;line-height:1.2}h2{font-size:17px;letter-spacing:-.35px}
+p,small,summary{color:#5d6b80}p{margin-top:5px}small{font-size:12px}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:22px;margin-top:24px;align-items:start}
+section,form{border-radius:15px;padding:22px;background:white;border:1px solid #dfe4eb}
+section+section{margin-top:18px}
+select,input[type=number],button{font:inherit;width:100%;padding:9px 10px;border:1px solid #ccd4df;background:white;border-radius:8px;color:inherit}
+input[type=file]{width:100%;margin:12px 0}
+label{display:block;color:#46556e;font-size:13px}select,input[type=number]{margin-top:5px}
+fieldset{padding:0;border:0;margin:20px 0;min-width:0}legend{padding:0;font-weight:600;margin-bottom:9px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#models label{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:14px;color:#23324a}
+input[type=checkbox]{accent-color:#4359da;width:16px;height:16px;margin:0}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.55;cursor:progress}
+#run{background:#374fce;color:white;border:0;padding:12px}#run:hover{background:#2941bd}
+#status{margin-top:12px;font-size:13px;color:#58657b;overflow-wrap:anywhere}
+#stamp{font-size:12px;color:#3950b1;background:#eff2ff;border-radius:6px;padding:5px 9px}
+#chart{display:block;width:100%;margin:15px 0 0;overflow:visible}
+#legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap;font-size:13px;color:#495773;margin:12px 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+#download{width:auto;font-size:13px;color:#3046aa}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;margin-top:14px}
+td,th{text-align:right;border-top:1px solid #e7ebf1;padding:11px 9px}td:first-child,th:first-child{text-align:left}
+th{font-size:12px;color:#64738a;font-weight:500;border:0}
+tr.selected{background:#f0f3ff}td button{font-weight:500;text-align:left;background:none;border:none;padding:0}
+td button:hover{text-decoration:underline}td:last-child{font-size:12px;color:#486080}
+#detail{font-size:13px;min-height:20px}#remoteNote{color:#9e4b19}
+.jump{display:none}@media(max-width:850px){.layout{grid-template-columns:1fr}form{order:2}.jump{display:block}h1{font-size:26px}nav span{display:none}section,form{padding:16px}main{margin:20px auto}.flex{flex-wrap:wrap}#models{display:grid;grid-template-columns:1fr 1fr}#chart{min-height:160px}}
+</style></head>
+<body>
+<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#374fce"/><path d="M5 22L12 13L18 18L26 8" stroke="white" fill="none" stroke-width="2.5"/><circle cx="26" cy="8" r="2.5" fill="#7af6cc"/></svg>Forecast Lab</div>
+<nav><a class="jump" href="#form">Настроить</a><span>Экономические ряды</span><a href="/docs">API ↗</a></nav></header>
+<main>
+<h1>Сравнение прогнозов</h1>
+<p>Проверьте модели на одних и тех же исторических данных.</p>
+<div class="layout"><form id="form">
+<h2>Эксперимент</h2>
+<fieldset><legend>Временной ряд</legend>
+<select id="source" aria-label="Источник данных"><option value="demo">Инфляция · учебный ряд</option><option id="cpiOption" value="cpi" disabled>ИПЦ России · 2014-2026</option><option value="file">Свой CSV</option></select>
+<div id="panel" hidden><p>Исторические признаки</p><div id="features"></div>
+<small>Только для Chronos 2 и 3. Остальные модели используют историю ИПЦ. Расчет локальный.</small></div>
+<div id="upload" hidden><input type="file" id="file" accept=".csv,text/csv"><small>timestamp,target<br>2020-01-01,0.42<br>Одна строка на месяц, без пропусков.</small></div>
+</fieldset>
+<fieldset><legend>Параметры проверки</legend>
+<div class="grid">
+<label>История<input id="context" type="number" value="60" min="2" max="2048" required></label>
+<label>Горизонт<input id="horizon" type="number" value="3" min="1" max="64" required></label>
+<label>Окна<input id="windows" type="number" value="12" min="1" max="20" required></label>
+<label>Сезон<input id="period" type="number" value="12" min="1" max="365" required></label>
+</div><p><small id="needed"></small></p></fieldset>
+<fieldset id="models"><legend>Модели</legend>
+<label><input type="checkbox" checked disabled>Сезонный прогноз</label>
+<label><input type="checkbox" name="model" value="ridge" checked>Ridge</label>
+<label><input type="checkbox" name="model" value="bolt" checked>Chronos Bolt Tiny</label>
+<label><input type="checkbox" name="model" value="chronos2" checked>Chronos 2</label>
+<label><input type="checkbox" name="model" value="chronos3" checked>Chronos 3 Large</label>
+<label><input type="checkbox" name="model" value="mini">Chronos 3 Mini</label>
+<label><input type="checkbox" name="model" value="hf">Своя модель HF</label>
+<label><input type="checkbox" name="model" value="remote" id="remote" disabled>Удаленный API</label>
+<small id="remoteNote">API не настроен</small>
+</fieldset>
+<button id="run">Запустить сравнение</button><div id="status" role="status">Для Chronos нужны локальные веса.</div>
+</form>
+<div>
+<section><div class="flex"><h2 id="chartTitle">Факт и прогноз</h2><span id="stamp"></span></div>
+<p id="meta"></p><div id="legend"></div>
+<svg id="chart" viewBox="0 0 800 260" role="img" aria-label="Факт и прогноз по месяцам"></svg>
+<p id="detail"></p>
+</section>
+<section>
+<div class="flex"><h2>Результаты моделей</h2><button id="download">Скачать JSON ↓</button></div>
+<p>Выберите модель в таблице, чтобы увидеть ее прогноз на графике.</p>
+<div style="overflow:auto"><table><thead><tr><th>Модель</th><th>MAE ↓</th><th>RMSE</th><th>мс / окно</th><th>Порог</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p><small id="note"></small></p>
+</section>
+</div></div></main>
+<script>
+const $=id=>document.getElementById(id), names={seasonal:'Сезонный прогноз',ridge:'Ridge',bolt:'Chronos Bolt Tiny',chronos2:'Chronos 2',chronos3:'Chronos 3 Large',mini:'Chronos 3 Mini',remote:'Удаленный API',hf:'Своя модель HF',actual:'Факт'}
+const num=x=>x.toLocaleString('ru-RU',{maximumFractionDigits:4}),br='#374fce'
+let data,selected,saved,example
+const settings=()=>Object.fromEntries(['context','horizon','windows','period'].map(k=>[k,Number($(k).value)]))
+function update(){
+ const s=settings()
+ $('needed').textContent='Минимум '+(s.context+s.windows*s.horizon)+' наблюдений'
+ const cpi=$('source').value==='cpi'
+ $('upload').hidden=$('source').value!=='file'
+ $('panel').hidden=!cpi
+ $('remote').disabled=cpi||!$('remote').dataset.ready
+ if(cpi)$('remote').checked=false
+}
+$('form').oninput=update;update()
+function draw(){
+ const r=data.results,xs=data.dates,a=data.actual,c=data.settings,base=r.seasonal
+ const keys=Object.keys(r).sort((a,b)=>r[a].mae-r[b].mae)
+ const series=[['actual',a,'#16273e'],['seasonal',base.prediction,'#d58a26']]
+ if(selected!=='seasonal')series.push([selected,r[selected].prediction,br])
+ $('stamp').textContent=saved?'Сохраненный запуск':'Новый расчет'
+ $('chartTitle').textContent=example?'Инфляция за месяц, %':'Факт и прогноз'
+ $('meta').textContent=xs[0]+' - '+xs.at(-1)+'  ·  Окон: '+c.windows+'  ·  Горизонт: '+c.horizon
+ if(data.panel_sha256){
+  $('chartTitle').textContent='ИПЦ России · изменение за месяц, %'
+  const used=r[selected].features||[]
+  $('meta').textContent+=' · '+(used.length?'Признаки: '+used.map(k=>labels[k]).join(', '):'Только история ИПЦ')
+ }
+ $('legend').innerHTML=series.map(([k,v,color])=>'<span><i class="dot" style="background:'+color+'"></i>'+names[k]+'</span>').join('')
+ const values=series.flatMap(s=>s[1]),min=Math.min(...values),max=Math.max(...values),span=max-min||1
+ const x=i=>67+i*710/Math.max(1,a.length-1),y=v=>218-(v-min)*192/span
+ let html=''
+ for(let i=0;i<5;i++){
+  const v=min+span*i/4
+  html+='<path d="M67 '+y(v)+' H777" stroke="#e0e5ef"/><text x="58" y="'+(y(v)+4)+'" text-anchor="end" fill="#65748a" font-size="13">'+num(Number(v.toPrecision(3)))+'</text>'
+ }
+ for(let i=0;i<a.length;i+=Math.ceil(a.length/7))html+='<text x="'+x(i)+'" y="246" fill="#65748a" text-anchor="middle" font-size="12">'+xs[i].slice(0,7)+'</text>'
+ for(const [k,v,color] of series){
+  html+='<polyline points="'+v.map((z,i)=>x(i)+','+y(z)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round" '+(k==='seasonal'?'stroke-dasharray="5 5"':'')+'/>'
+  v.forEach((z,i)=>html+='<circle cx="'+x(i)+'" cy="'+y(z)+'" r="'+(a.length<80?3:1)+'" fill="'+color+'"><title>'+xs[i]+' · '+names[k]+' · '+num(z)+'</title></circle>')
+ }
+ $('chart').innerHTML=html
+ const pred=r[selected].prediction,err=pred.map((p,i)=>Math.abs(p-a[i])),idx=err.indexOf(Math.max(...err))
+ $('detail').textContent='Наибольшая ошибка '+names[selected]+' за '+xs[idx].slice(0,7)+' · прогноз '+num(pred[idx])+', факт '+num(a[idx])
+ $('rows').innerHTML=keys.map(k=>{
+ const m=r[k],gate=m.passed===undefined?'-':m.passed?'Прошла':'Блок'
+ return '<tr class="'+(k===selected?'selected':'')+'"><td><button data-key="'+k+'">'+names[k]+'</button></td><td>'+num(m.mae)+'</td><td>'+num(m.rmse)+'</td><td>'+num(m.mean_ms)+'</td><td>'+gate+'</td></tr>'
+ }).join('')
+ $('note').textContent=data.protocol==='v2'?'Для допуска MAE должна быть не выше '+num(base.mae*.9)+' п. п. Время указано без загрузки модели.':'Исследовательское сравнение. Порог выпуска применяется только к стандартному набору.'
+}
+function show(report,stored,demo){
+ data=report;saved=stored;example=demo
+ selected=Object.keys(data.results).sort((a,b)=>data.results[a].mae-data.results[b].mae)[0];draw()
+}
+$('rows').onclick=e=>{if(e.target.dataset.key){selected=e.target.dataset.key;draw()}}
+$('download').onclick=()=>{
+ if(!data)return
+ const link=document.createElement('a');link.download='forecast-report.json'
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+$('form').onsubmit=async e=>{
+ e.preventDefault()
+ const demo=$('source').value==='demo', file=$('file').files[0],models=new FormData(e.target).getAll('model')
+ const cpi=$('source').value==='cpi',features=cpi?new FormData(e.target).getAll('feature'):[]
+ if(!demo&&!cpi&&(!file||file.size>500000))return $('status').textContent='Выберите CSV до 500 КБ.'
+ const remote=models.includes('remote')
+ if(remote&&!confirm('Передать значения истории каждого окна на настроенный сервер прогнозирования?'))return
+ $('run').disabled=true;$('status').textContent='Идет расчет. Пока показан предыдущий результат.'
+ try{
+ const res=await fetch('/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...settings(),names:['seasonal',...models],cpi,features,csv:demo||cpi?null:await file.text(),allow_remote:remote})})
+ const result=await res.json();if(!res.ok)throw Error(result.detail)
+ show(result,false,demo);$('chartTitle').scrollIntoView({block:'nearest'});$('status').textContent='Готово. Таблица и график обновлены.'
+ }catch(err){$('status').textContent=err.message+' Показан предыдущий результат.'}finally{$('run').disabled=false}
+}
+let labels={}
+fetch('/version').then(r=>r.json()).then(v=>{
+ document.querySelectorAll('input[name=model]').forEach(box=>{
+  if(!['ridge','remote'].includes(box.value)&&!v.cached.includes(box.value)){
+   box.checked=false;box.disabled=true;box.parentElement.style.color='#758297'
+   box.parentElement.title='Нет локальных весов или конфигурации. См. README.'
+  }
+ })
+ labels=v.features||{}
+ $('cpiOption').disabled=!Object.keys(labels).length
+ for(const [k,text] of Object.entries(labels)){
+  const box=document.createElement('input'),label=document.createElement('label')
+  box.type='checkbox';box.name='feature';box.value=k;box.checked=true
+  label.append(box,' '+text);label.style.margin='9px 0';$('features').append(label)
+ }
+ if(v.remote)$('remote').dataset.ready='1'
+ update()
+ if(v.remote){$('remoteNote').textContent='При выборе данные отправятся на сервер.'}})
+fetch('/demo').then(r=>r.json()).then(d=>{if(!data)show(d,true,true)})
+</script></body></html>

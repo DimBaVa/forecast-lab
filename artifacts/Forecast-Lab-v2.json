@@ -1,0 +1,24 @@
+{
+  "experiment": "Forecast-Lab-v2",
+  "commit": null,
+  "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+  "runs": {
+    "seasonal": {
+      "id": "8b2a16b7104143e9834e668ac6010193",
+      "mae": 0.19722222222222222,
+      "gate": null
+    },
+    "ridge": {
+      "id": "81672691d5c54bc19fd3e9166d6d6716",
+      "mae": 0.15165068376254853,
+      "gate": true
+    },
+    "last": {
+      "id": "4a3d1ccbb13745388e551c506a101cc9",
+      "mae": 0.205,
+      "gate": false
+    }
+  },
+  "registry": "models:/ForecastLabDemoRidge/3",
+  "release_id": "5f23a86cb843294a30705a5155909e336a25155e72c1b4b3a8c70aede804d5cc"
+}

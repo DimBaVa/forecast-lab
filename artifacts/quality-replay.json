@@ -1,0 +1,91 @@
+{
+  "candidate": "ridge",
+  "version": "ridge-trend-season-v1-alpha1",
+  "rule": "MAE > seasonal for two consecutive quarters",
+  "quarters": [
+    {
+      "through": "2023-03",
+      "mae": 0.09714289667297786,
+      "seasonal_mae": 0.16999999999999996,
+      "consecutive_losses": 0,
+      "alert": false
+    },
+    {
+      "through": "2023-06",
+      "mae": 0.07567739027616814,
+      "seasonal_mae": 0.09333333333333334,
+      "consecutive_losses": 0,
+      "alert": false
+    },
+    {
+      "through": "2023-09",
+      "mae": 0.15750665525057042,
+      "seasonal_mae": 0.21,
+      "consecutive_losses": 0,
+      "alert": false
+    },
+    {
+      "through": "2023-12",
+      "mae": 0.551470668118334,
+      "seasonal_mae": 0.6266666666666666,
+      "consecutive_losses": 0,
+      "alert": false
+    },
+    {
+      "through": "2024-03",
+      "mae": 0.1304637434294477,
+      "seasonal_mae": 0.10666666666666665,
+      "consecutive_losses": 1,
+      "alert": false
+    },
+    {
+      "through": "2024-06",
+      "mae": 0.19023661810391362,
+      "seasonal_mae": 0.07666666666666667,
+      "consecutive_losses": 2,
+      "alert": true
+    },
+    {
+      "through": "2024-09",
+      "mae": 0.1746027900967319,
+      "seasonal_mae": 0.16333333333333333,
+      "consecutive_losses": 3,
+      "alert": true
+    },
+    {
+      "through": "2024-12",
+      "mae": 0.11092218110582881,
+      "seasonal_mae": 0.4833333333333332,
+      "consecutive_losses": 0,
+      "alert": false
+    },
+    {
+      "through": "2025-03",
+      "mae": 0.058615498219649544,
+      "seasonal_mae": 0.10333333333333332,
+      "consecutive_losses": 0,
+      "alert": false
+    },
+    {
+      "through": "2025-06",
+      "mae": 0.05729818999179481,
+      "seasonal_mae": 0.11999999999999998,
+      "consecutive_losses": 0,
+      "alert": false
+    },
+    {
+      "through": "2025-09",
+      "mae": 0.11060652090390777,
+      "seasonal_mae": 0.10333333333333333,
+      "consecutive_losses": 1,
+      "alert": false
+    },
+    {
+      "through": "2025-12",
+      "mae": 0.10526505298125773,
+      "seasonal_mae": 0.10999999999999999,
+      "consecutive_losses": 0,
+      "alert": false
+    }
+  ]
+}

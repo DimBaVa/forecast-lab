@@ -1,0 +1,441 @@
+{
+  "image": "forecast-lab:0.3.1",
+  "image_id": "sha256:5f7df2dd9d91bdbffc3efcb7c6d87b05ce82d20f3f027a3c295c3f7d2ab1a96c",
+  "history": "eval/demo.csv [-63:-3]",
+  "runs": [
+    {
+      "model": "seasonal",
+      "version": "seasonal-naive-v1",
+      "api": "0.3.1",
+      "registered": {
+        "run_id": "81672691d5c54bc19fd3e9166d6d6716",
+        "registry": "models:/ForecastLabDemoRidge/3",
+        "release_id": "5f23a86cb843294a30705a5155909e336a25155e72c1b4b3a8c70aede804d5cc",
+        "through": "2025-12-01",
+        "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+        "version": "ridge-trend-season-v1-alpha1",
+        "request_id": "49d9fae8160f4977bad2c2a75d147ddd",
+        "forecast": [
+          0.9163134229237905,
+          0.7569740567619083,
+          0.777634690600026
+        ],
+        "mode": "registered",
+        "log": {
+          "request_id": "49d9fae8160f4977bad2c2a75d147ddd",
+          "version": "0.3.1",
+          "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+          "release": {
+            "run_id": "81672691d5c54bc19fd3e9166d6d6716",
+            "registry": "models:/ForecastLabDemoRidge/3",
+            "release_id": "5f23a86cb843294a30705a5155909e336a25155e72c1b4b3a8c70aede804d5cc",
+            "through": "2025-12-01",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "version": "ridge-trend-season-v1-alpha1"
+          },
+          "route": "/predict/release",
+          "status": 200,
+          "ms": 0.68,
+          "model": "ridge-trend-season-v1-alpha1",
+          "horizon": 3,
+          "inference_ms": 0.047,
+          "count": null
+        }
+      },
+      "calls": [
+        {
+          "request_id": "15633de09aeb4f528fa97a67df5d8070",
+          "status": 200,
+          "forecast": [
+            0.73,
+            0.65,
+            0.91
+          ],
+          "log": {
+            "request_id": "15633de09aeb4f528fa97a67df5d8070",
+            "version": "0.3.1",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "release": null,
+            "route": "/predict",
+            "status": 200,
+            "ms": 0.57,
+            "model": "seasonal-naive-v1",
+            "horizon": 3,
+            "inference_ms": 0.014,
+            "count": 60
+          }
+        },
+        {
+          "request_id": "76f9ed4740b347f1b742b39a460efd25",
+          "status": 200,
+          "forecast": [
+            0.73,
+            0.65,
+            0.91
+          ],
+          "log": {
+            "request_id": "76f9ed4740b347f1b742b39a460efd25",
+            "version": "0.3.1",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "release": null,
+            "route": "/predict",
+            "status": 200,
+            "ms": 1.82,
+            "model": "seasonal-naive-v1",
+            "horizon": 3,
+            "inference_ms": 0.011,
+            "count": 60
+          }
+        },
+        {
+          "request_id": "dc985efb424840839bbe89cb86440a7d",
+          "status": 200,
+          "forecast": [
+            0.73,
+            0.65,
+            0.91
+          ],
+          "log": {
+            "request_id": "dc985efb424840839bbe89cb86440a7d",
+            "version": "0.3.1",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "release": null,
+            "route": "/predict",
+            "status": 200,
+            "ms": 0.42,
+            "model": "seasonal-naive-v1",
+            "horizon": 3,
+            "inference_ms": 0.016,
+            "count": 60
+          }
+        },
+        {
+          "request_id": "c9597ff81fe641d99e03ca4d0583b5df",
+          "status": 422,
+          "log": {
+            "request_id": "c9597ff81fe641d99e03ca4d0583b5df",
+            "version": "0.3.1",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "release": null,
+            "route": "/predict",
+            "status": 422,
+            "ms": 0.26,
+            "model": "seasonal",
+            "horizon": null,
+            "inference_ms": null,
+            "count": null
+          }
+        },
+        {
+          "request_id": "693fde812aa343b89a215e31e2a61cc5",
+          "status": 422,
+          "log": {
+            "request_id": "693fde812aa343b89a215e31e2a61cc5",
+            "version": "0.3.1",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "release": null,
+            "route": "/predict",
+            "status": 422,
+            "ms": 0.26,
+            "model": "seasonal",
+            "horizon": null,
+            "inference_ms": null,
+            "count": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "ridge",
+      "version": "ridge-trend-season-v1-alpha1",
+      "api": "0.3.1",
+      "registered": {
+        "run_id": "81672691d5c54bc19fd3e9166d6d6716",
+        "registry": "models:/ForecastLabDemoRidge/3",
+        "release_id": "5f23a86cb843294a30705a5155909e336a25155e72c1b4b3a8c70aede804d5cc",
+        "through": "2025-12-01",
+        "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+        "version": "ridge-trend-season-v1-alpha1",
+        "request_id": "aa5268fb1c3e4bbf81f15d3370c1f691",
+        "forecast": [
+          0.9163134229237905,
+          0.7569740567619083,
+          0.777634690600026
+        ],
+        "mode": "registered",
+        "log": {
+          "request_id": "aa5268fb1c3e4bbf81f15d3370c1f691",
+          "version": "0.3.1",
+          "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+          "release": {
+            "run_id": "81672691d5c54bc19fd3e9166d6d6716",
+            "registry": "models:/ForecastLabDemoRidge/3",
+            "release_id": "5f23a86cb843294a30705a5155909e336a25155e72c1b4b3a8c70aede804d5cc",
+            "through": "2025-12-01",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "version": "ridge-trend-season-v1-alpha1"
+          },
+          "route": "/predict/release",
+          "status": 200,
+          "ms": 0.66,
+          "model": "ridge-trend-season-v1-alpha1",
+          "horizon": 3,
+          "inference_ms": 0.047,
+          "count": null
+        }
+      },
+      "calls": [
+        {
+          "request_id": "0ea7977ae6894bc7ab249a14856f1f49",
+          "status": 200,
+          "forecast": [
+            0.8917447746881944,
+            0.8457951589437731,
+            0.9298455431993518
+          ],
+          "log": {
+            "request_id": "0ea7977ae6894bc7ab249a14856f1f49",
+            "version": "0.3.1",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "release": null,
+            "route": "/predict",
+            "status": 200,
+            "ms": 1.17,
+            "model": "ridge-trend-season-v1-alpha1",
+            "horizon": 3,
+            "inference_ms": 0.52,
+            "count": 60
+          }
+        },
+        {
+          "request_id": "eaf1942cbf23415db8aa00ff40eac6e5",
+          "status": 200,
+          "forecast": [
+            0.8917447746881944,
+            0.8457951589437731,
+            0.9298455431993518
+          ],
+          "log": {
+            "request_id": "eaf1942cbf23415db8aa00ff40eac6e5",
+            "version": "0.3.1",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "release": null,
+            "route": "/predict",
+            "status": 200,
+            "ms": 0.79,
+            "model": "ridge-trend-season-v1-alpha1",
+            "horizon": 3,
+            "inference_ms": 0.398,
+            "count": 60
+          }
+        },
+        {
+          "request_id": "2e290ba1ae8a4fa5ba51d9ba61d4ad80",
+          "status": 200,
+          "forecast": [
+            0.8917447746881944,
+            0.8457951589437731,
+            0.9298455431993518
+          ],
+          "log": {
+            "request_id": "2e290ba1ae8a4fa5ba51d9ba61d4ad80",
+            "version": "0.3.1",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "release": null,
+            "route": "/predict",
+            "status": 200,
+            "ms": 0.82,
+            "model": "ridge-trend-season-v1-alpha1",
+            "horizon": 3,
+            "inference_ms": 0.45,
+            "count": 60
+          }
+        },
+        {
+          "request_id": "ff9bee69b98e4ddd94ffd621c0e04082",
+          "status": 422,
+          "log": {
+            "request_id": "ff9bee69b98e4ddd94ffd621c0e04082",
+            "version": "0.3.1",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "release": null,
+            "route": "/predict",
+            "status": 422,
+            "ms": 0.28,
+            "model": "ridge",
+            "horizon": null,
+            "inference_ms": null,
+            "count": null
+          }
+        },
+        {
+          "request_id": "5e3b984772b34fad807ffabc915cb104",
+          "status": 422,
+          "log": {
+            "request_id": "5e3b984772b34fad807ffabc915cb104",
+            "version": "0.3.1",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "release": null,
+            "route": "/predict",
+            "status": 422,
+            "ms": 0.31,
+            "model": "ridge",
+            "horizon": null,
+            "inference_ms": null,
+            "count": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "seasonal",
+      "version": "seasonal-naive-v1",
+      "api": "0.3.1",
+      "registered": {
+        "run_id": "81672691d5c54bc19fd3e9166d6d6716",
+        "registry": "models:/ForecastLabDemoRidge/3",
+        "release_id": "5f23a86cb843294a30705a5155909e336a25155e72c1b4b3a8c70aede804d5cc",
+        "through": "2025-12-01",
+        "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+        "version": "ridge-trend-season-v1-alpha1",
+        "request_id": "0446a32586da4df083de89d07fe223e4",
+        "forecast": [
+          0.9163134229237905,
+          0.7569740567619083,
+          0.777634690600026
+        ],
+        "mode": "registered",
+        "log": {
+          "request_id": "0446a32586da4df083de89d07fe223e4",
+          "version": "0.3.1",
+          "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+          "release": {
+            "run_id": "81672691d5c54bc19fd3e9166d6d6716",
+            "registry": "models:/ForecastLabDemoRidge/3",
+            "release_id": "5f23a86cb843294a30705a5155909e336a25155e72c1b4b3a8c70aede804d5cc",
+            "through": "2025-12-01",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "version": "ridge-trend-season-v1-alpha1"
+          },
+          "route": "/predict/release",
+          "status": 200,
+          "ms": 0.84,
+          "model": "ridge-trend-season-v1-alpha1",
+          "horizon": 3,
+          "inference_ms": 0.082,
+          "count": null
+        }
+      },
+      "calls": [
+        {
+          "request_id": "5b2ae92357344e6a99bea355bd05e792",
+          "status": 200,
+          "forecast": [
+            0.73,
+            0.65,
+            0.91
+          ],
+          "log": {
+            "request_id": "5b2ae92357344e6a99bea355bd05e792",
+            "version": "0.3.1",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "release": null,
+            "route": "/predict",
+            "status": 200,
+            "ms": 0.69,
+            "model": "seasonal-naive-v1",
+            "horizon": 3,
+            "inference_ms": 0.019,
+            "count": 60
+          }
+        },
+        {
+          "request_id": "4078fdb5d135469e9e7779a417b60ea5",
+          "status": 200,
+          "forecast": [
+            0.73,
+            0.65,
+            0.91
+          ],
+          "log": {
+            "request_id": "4078fdb5d135469e9e7779a417b60ea5",
+            "version": "0.3.1",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "release": null,
+            "route": "/predict",
+            "status": 200,
+            "ms": 0.5,
+            "model": "seasonal-naive-v1",
+            "horizon": 3,
+            "inference_ms": 0.013,
+            "count": 60
+          }
+        },
+        {
+          "request_id": "301af2afd7804c9094841b8ef20ecec7",
+          "status": 200,
+          "forecast": [
+            0.73,
+            0.65,
+            0.91
+          ],
+          "log": {
+            "request_id": "301af2afd7804c9094841b8ef20ecec7",
+            "version": "0.3.1",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "release": null,
+            "route": "/predict",
+            "status": 200,
+            "ms": 0.37,
+            "model": "seasonal-naive-v1",
+            "horizon": 3,
+            "inference_ms": 0.01,
+            "count": 60
+          }
+        },
+        {
+          "request_id": "218953f98ee04168bf7d0112e6510c0f",
+          "status": 422,
+          "log": {
+            "request_id": "218953f98ee04168bf7d0112e6510c0f",
+            "version": "0.3.1",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "release": null,
+            "route": "/predict",
+            "status": 422,
+            "ms": 0.25,
+            "model": "seasonal",
+            "horizon": null,
+            "inference_ms": null,
+            "count": null
+          }
+        },
+        {
+          "request_id": "ef7f15bd811e46c182954fd9fffbcb6d",
+          "status": 422,
+          "log": {
+            "request_id": "ef7f15bd811e46c182954fd9fffbcb6d",
+            "version": "0.3.1",
+            "build_id": "0.3.1-4d294a343c832d1089b605697cb0c26373369cad45ce80adaa43d80774ad015d",
+            "release": null,
+            "route": "/predict",
+            "status": 422,
+            "ms": 0.24,
+            "model": "seasonal",
+            "horizon": null,
+            "inference_ms": null,
+            "count": null
+          }
+        }
+      ]
+    }
+  ],
+  "rollback_verified": true,
+  "summary": {
+    "requests": 15,
+    "valid": 9,
+    "expected_422": 6,
+    "median_ms": 0.69,
+    "max_ms": 1.82
+  }
+}

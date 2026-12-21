@@ -1,0 +1,9 @@
+-r ../requirements.txt
+chronos-forecasting==3.0.0
+torch==2.9.1
+transformers==5.26.0
+huggingface-hub==2.6.0
+accelerate==1.12.0
+pandas==2.3.3
+einops==0.8.2
+safetensors==0.8.0
