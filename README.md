@@ -1,5 +1,13 @@
 # Forecast Lab
 
+[![Forecast Lab CI](https://github.com/DimBaVa/forecast-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DimBaVa/forecast-lab/actions/workflows/ci.yml)
+[![Python 3.12.11](https://img.shields.io/badge/Python%203.12.11-3776AB?style=flat&logo=python&logoColor=white)](.python-version)
+[![FastAPI](https://img.shields.io/badge/FastAPI-007C70?style=flat&logo=fastapi&logoColor=white)](#api)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-B45000?style=flat&logo=scikitlearn&logoColor=white)](forecast_lab/models.py)
+[![MLflow](https://img.shields.io/badge/MLflow-2264AE?style=flat&logo=mlflow&logoColor=white)](#mlflow)
+[![Airflow](https://img.shields.io/badge/Airflow-017C82?style=flat&logo=apacheairflow&logoColor=white)](#airflow)
+[![Docker](https://img.shields.io/badge/Docker-1769BD?style=flat&logo=docker&logoColor=white)](#docker-и-откат)
+
 Сервис сравнивает прогнозы месячной инфляции на три месяца вперед.
 Аналитик выбирает ряд, модели и длину истории. Для каждого квартала
 сервис показывает прогноз, факт, MAE, RMSE и время расчета.
