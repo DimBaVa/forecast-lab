@@ -94,7 +94,11 @@ function update(){
  $('needed').textContent='Минимум '+(s.context+s.windows*s.horizon)+' наблюдений'
  const cpi=$('source').value==='cpi'
  $('upload').hidden=$('source').value!=='file'
- $('panel').hidden=!cpi
+ const supportsFeatures=['chronos2','chronos3','mini'].some(name=>
+  document.querySelector('input[name=model][value="'+name+'"]:checked:enabled'))
+ const useFeatures=cpi&&supportsFeatures
+ $('panel').hidden=!useFeatures
+ for(const box of $('features').querySelectorAll('input'))box.disabled=!useFeatures
  $('remote').disabled=cpi||!$('remote').dataset.ready
  if(cpi)$('remote').checked=false
 }
@@ -146,6 +150,7 @@ $('download').onclick=()=>{
 }
 $('form').onsubmit=async e=>{
  e.preventDefault()
+ update()
  const demo=$('source').value==='demo', file=$('file').files[0],models=new FormData(e.target).getAll('model')
  const cpi=$('source').value==='cpi',features=cpi?new FormData(e.target).getAll('feature'):[]
  if(!demo&&!cpi&&(!file||file.size>500000))return $('status').textContent='Выберите CSV до 500 КБ.'

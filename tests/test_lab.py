@@ -73,6 +73,20 @@ class BenchmarkTests(unittest.TestCase):
 class APITests(unittest.TestCase):
     client = TestClient(app)
 
+    @patch("forecast_lab.models.load")
+    def test_oversized_csv_field(self, load_model):
+        field = "x" * 140_000
+        for text in (field + ",target", "timestamp,target\n2025-01-01," + field):
+            with self.subTest(header=text.startswith("x")):
+                response = self.client.post(
+                    "/compare", json={"names": ["ridge"], "csv": text}
+                )
+                self.assertEqual(response.status_code, 422)
+                self.assertTrue(response.headers["x-request-id"])
+                self.assertIn("CSV", response.json()["detail"])
+                self.assertNotIn(field, response.text)
+        load_model.assert_not_called()
+
     def test_status(self):
         self.assertEqual(self.client.get("/health").json()["status"], "ok")
         self.assertIn("version", self.client.get("/version").json())

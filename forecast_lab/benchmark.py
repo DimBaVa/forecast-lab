@@ -39,6 +39,13 @@ class Settings:
 
 
 def parse_csv(text):
+    try:
+        return _parse_csv(text)
+    except csv.Error:
+        raise ValueError("Проверьте формат CSV и длину полей.") from None
+
+
+def _parse_csv(text):
     reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff")))
     if reader.fieldnames != ["timestamp", "target"]:
         raise ValueError("Нужны два столбца: timestamp,target.")
